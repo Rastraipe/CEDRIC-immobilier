@@ -9,6 +9,11 @@ h1 {
     font-size: 30px;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 header,
 footer {
     background-color: rgb(13, 105, 136);
@@ -89,100 +94,24 @@ section {
     border-radius: 0 0 8px 8px;
 }
 
-.lightbox-hidden {
-    width: 0;
-    height: 0;
-    overflow: hidden;
-    opacity: 0;
-}
-
-/* === Galerie Overlay === */
-.overlay {
-    position: fixed;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, .85);
-    z-index: 1000;
-    padding: 24px;
-}
-
-.overlay.is-open {
+.maison-list {
     display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
-.overlay-inner {
-    position: relative;
-    width: min(100%, 1000px);
-    display: grid;
-    grid-template-columns: 56px 1fr 56px;
-    grid-template-rows: auto 44px;
-    gap: 12px;
-    align-items: center;
+.maison {
+    flex: 1 1 200px;
+    /* chaque bloc fait minimum 200px, mais s’adapte */
 }
 
-.overlay-figure img {
-    max-width: 100%;
-    max-height: calc(100vh - 180px);
-    border-radius: 12px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, .6);
-    background: #000;
-}
+@media (max-width: 600px) {
+    .maison {
+        flex: 1 1 100%;
+    }
 
-.overlay-caption {
-    grid-column: 2;
-    grid-row: 2;
-    text-align: center;
-    color: #fff;
-    font-size: 1rem;
-}
-
-.overlay button {
-    border: none;
-    background: rgba(255, 255, 255, .1);
-    color: #fff;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    font-size: 20px;
-    cursor: pointer;
-    transition: background .2s ease;
-}
-
-.overlay button:hover {
-    background: rgba(255, 255, 255, .3);
-}
-
-.btn-close {
-    position: absolute;
-    top: -10px;
-    right: -10px;
-}
-
-.btn-prev {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: start;
-}
-
-.btn-next {
-    grid-column: 3;
-    grid-row: 2;
-    justify-self: end;
-}
-
-.counter {
-    position: absolute;
-    top: -10px;
-    left: -10px;
-    font-size: .85rem;
-    background: rgba(0, 0, 0, .6);
-    color: #fff;
-    padding: 6px 10px;
-    border-radius: 12px;
-}
-
-.no-scroll {
-    overflow: hidden;
+    nav ul {
+        display: flex;
+        flex-direction: column;
+    }
 }
