@@ -4,113 +4,153 @@ body {
     font-size: 16px;
     font-family: Arial, sans-serif;
 }
+
+/* Titres */
 h1 {
-    font-size: 30px;
+    font-size: 2rem;
+    text-align: center;
+    margin: 16px 0;
 }
-header, footer {
+
+/* Header et Footer */
+header,
+footer {
     background-color: rgb(13, 105, 136);
     color: white;
-    padding: 10px;
+    padding: 12px 20px;
 }
+
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap; /* permet de passer sur 2 lignes si l'écran est petit */
 }
+
 header ul {
     margin: 0;
     padding: 0; 
     list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
 }
+
 header ul li {
-    display: inline-block;
-    align-items: center;
-    padding: 0px 50px ;
-    font-size: 26px;
-    cursor: pointer;
+    font-size: 1.1rem;
 }
-header a{
+
+header a {
     text-decoration: none;
     color: white;
+    transition: color 0.3s;
 }
-section {
-    padding: 10px;
-    border: solid 1px rgb(13, 105, 136);
+header a:hover {
+    color: #ddd;
 }
-#section1{
-    img {
-        width: 350px;
-        height: 450px;
-        object-fit: cover;
-    }
-}
+
+/* Container centré */
 .container {
-      max-width: 1000px;
-      margin: auto;
-      padding: 0 16px;
-    }
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 16px;
+}
 
-    /*  Navigation simple et fluide */
+/* Navigation fluide */
+nav ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+nav li {
+    flex: 1;
+    min-width: 120px;
+}
+nav a {
+    display: block;
+    text-decoration: none;
+    padding: 10px;
+    background: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 4px;
+}
+nav a:hover {
+    background: #555;
+}
+
+/* Section estimation */
+.estimation {
+    margin-bottom: 32px;
+    background: #fff;
+    padding: 16px;
+    border-radius: 6px;
+    border: 1px solid rgb(13, 105, 136);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.estimation h2 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+.estimation p {
+    font-size: 1rem;
+    margin-bottom: 16px;
+}
+.estimation img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 16px;
+    border-radius: 4px;
+}
+
+/* Autres sections */
+.section {
+    margin-bottom: 32px;
+    background: #fff;
+    padding: 16px;
+    border-radius: 6px;
+    border: 1px solid rgb(13, 105, 136);
+}
+.section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+.section p {
+    font-size: 0.95rem;
+}
+
+/* Images spécifiques (si section1 existe) */
+#section1 img {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    margin: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    header ul {
+        flex-direction: column;
+        width: 100%;
+    }
     nav ul {
-      display: flex;
-      list-style: none;
-      padding: 0;
-      margin: 16px 0;
-      gap: 12px;
-    }
-    nav li {
-      flex: 1;
-    }
-    nav a {
-      display: block;
-      text-decoration: none;
-      padding: 8px;
-      background: #333;
-      color: #fff;
-      text-align: center;
-      border-radius: 4px;
-    }
-
-    /*  Styles des sections */
-    .estimation {
-      margin-bottom: 32px;
+        flex-direction: column;
     }
     .estimation h2 {
-      font-size: 2rem;
-      margin-bottom: 16px;
-    }
-    .estimation p {
-      font-size: 1rem;
-      margin-bottom: 16px;
-    }
-    .estimation img {
-      width: 100%;
-      height: auto;
-      display: block;
-      margin-bottom: 16px;
-      border-radius: 4px;
-    }
-
-    .section {
-      margin-bottom: 32px;
+        font-size: 1.5rem;
     }
     .section h3 {
-      font-size: 1.5rem;
-      margin-bottom: 12px;
-    }
-    .section p {
-      font-size: 0.95rem;
-    }
-
-    /*  Ajustements pour petits écrans */
-    @media (max-width: 600px) {
-      nav ul {
-        flex-direction: column;
-      }
-      .estimation h2 {
-        font-size: 1.5rem;
-      }
-      .section h3 {
         font-size: 1.25rem;
-      }
     }
+}

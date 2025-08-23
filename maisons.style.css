@@ -6,78 +6,89 @@ body {
 }
 
 h1 {
-    font-size: 30px;
+    font-size: 2rem;
+    margin: 16px 0;
+    text-align: center;
 }
 
 img {
-  max-width: 100%;
-  height: auto;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
 }
 
+/* Header et Footer */
 header,
 footer {
     background-color: rgb(13, 105, 136);
     color: white;
-    padding: 10px;
+    padding: 12px 20px;
 }
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap; /* permet de passer sur plusieurs lignes si nécessaire */
 }
 
 header ul {
     margin: 0;
     padding: 0;
     list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
 header ul li {
-    display: inline-block;
-    align-items: center;
-    padding: 0px 50px;
-    font-size: 26px;
-    cursor: pointer;
+    font-size: 1.1rem;
 }
 
 header a {
     text-decoration: none;
     color: white;
+    transition: color 0.3s;
+}
+header a:hover {
+    color: #ddd;
 }
 
+/* Sections */
 section {
-    padding: 10px;
+    padding: 16px;
     border: solid 1px rgb(13, 105, 136);
+    margin: 12px;
+    background: #fff;
+    border-radius: 6px;
 }
 
 #section1 ul {
     margin: 0;
     padding: 0;
     list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 #section1 ul li {
-    display: inline-block;
-    align-items: center;
-    padding: 10px;
-    font-size: 26px;
+    font-size: 1.2rem;
 }
 
-#section1 img {
-    width: 495px;
-    height: 300px;
-}
-
+/* Images avec texte */
 .image-container {
     position: relative;
-    display: inline-block;
+    display: block;
+    max-width: 500px;
+    margin: auto;
 }
 
 .image-container img {
-    display: block;
     width: 100%;
     height: auto;
+    border-radius: 8px;
 }
 
 .texte-sur-image {
@@ -94,24 +105,33 @@ section {
     border-radius: 0 0 8px 8px;
 }
 
+/* Liste de maisons */
 .maison-list {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 16px;
 }
 
 .maison {
-    flex: 1 1 50px;
-    /* chaque bloc fait minimum 50px, mais s’adapte */
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 12px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
-@media (max-width: 600px) {
-    .maison {
-        flex: 1 1 100%;
-    }
-
-    nav ul {
-        display: flex;
+/* Responsive */
+@media (max-width: 768px) {
+    header {
         flex-direction: column;
+        align-items: flex-start;
+    }
+    header ul {
+        flex-direction: column;
+        width: 100%;
+    }
+    header ul li {
+        width: 100%;
+        text-align: left;
     }
 }
