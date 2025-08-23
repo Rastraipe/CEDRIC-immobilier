@@ -102,7 +102,7 @@ section {
 
 .maison {
     flex: 1 1 50px;
-    /* chaque bloc fait minimum 200px, mais s’adapte */
+    /* chaque bloc fait minimum 50px, mais s’adapte */
 }
 
 @media (max-width: 600px) {
