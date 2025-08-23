@@ -1,106 +1,93 @@
 body {
-  background-color: lightblue;
-  margin: 0;
-  font-size: 16px;
-  font-family: Arial, sans-serif;
+    background-color: lightblue;
+    margin: 0;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
 }
 
-/* Titres */
 h1 {
-  font-size: 2rem;
-  text-align: center;
-  margin: 16px 0;
+    font-size: 30px;
 }
 
-/* Header et Footer */
-header,
-footer {
-  background-color: rgb(13, 105, 136);
-  color: white;
-  padding: 12px 20px;
+header, footer {
+    background-color: rgb(13, 105, 136);
+    color: white;
+    padding: 10px;
 }
 
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 header ul {
-  margin: 0;
-  padding: 0; 
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
+    margin: 0;
+    padding: 0; 
+    list-style: none;
 }
 
 header ul li {
-  font-size: 1.1rem;
+    display: inline-block;
+    align-items: center;
+    padding: 0px 50px;
+    font-size: 26px;
+    cursor: pointer;
 }
 
 header a {
-  text-decoration: none;
-  color: white;
-  transition: color 0.3s;
-}
-header a:hover {
-  color: #ddd;
+    text-decoration: none;
+    color: white;
 }
 
-/* Conteneur centralisé */
-.container {
-  max-width: 1000px;
-  margin: auto;
-  padding: 0 16px;
-}
-
-/* Section principale */
 section {
-  padding: 16px;
-  border: 1px solid rgb(13, 105, 136);
-  background: #fff;
-  margin: 12px 0;
-  border-radius: 6px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 10px;
+    border: solid 1px rgb(13, 105, 136);
 }
 
-/* Image section1 */
+/* Images */
 #section1 img {
-  width: 100%;
-  max-width: 300px;
-  height: auto;
-  display: block;
-  margin: auto;
-  border-radius: 6px;
+    width: 300px;
+    height: 300px;
 }
 
-/* Image section2 */
 #section2 img {
-  width: 100%;
-  max-width: 300px;
-  height: auto;
-  display: block;
-  margin: auto;
-  border-radius: 6px;
+    width: 300px;
+    height: auto;
 }
 
-/* Responsive pour tablettes et mobiles */
+/* ------------------------------ */
+/*  Règles responsive              */
+/* ------------------------------ */
 @media (max-width: 768px) {
-  header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  header ul {
-    flex-direction: column;
-    width: 100%;
-  }
-  section {
-    padding: 12px;
-  }
-  /* Ajustement du titre principal */
-  h1 {
-    font-size: 1.75rem;
-  }
+    /* Menu vertical sur tablette/mobile */
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header ul {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    header ul li {
+        padding: 10px 0;
+        font-size: 22px;
+    }
+
+    /* Images fluides sur mobile */
+    #section1 img,
+    #section2 img {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+    }
+
+    /* Titre plus petit */
+    h1 {
+        font-size: 24px;
+        text-align: center;
+    }
 }

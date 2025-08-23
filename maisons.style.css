@@ -6,132 +6,85 @@ body {
 }
 
 h1 {
-    font-size: 2rem;
-    margin: 16px 0;
-    text-align: center;
+    font-size: 30px;
 }
 
-img {
-    max-width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 4px;
-}
-
-/* Header et Footer */
-header,
-footer {
+header, footer {
     background-color: rgb(13, 105, 136);
     color: white;
-    padding: 12px 20px;
+    padding: 10px;
 }
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap; /* permet de passer sur plusieurs lignes si nécessaire */
 }
 
 header ul {
     margin: 0;
-    padding: 0;
+    padding: 0; 
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
 }
 
 header ul li {
-    font-size: 1.1rem;
+    display: inline-block;
+    align-items: center;
+    padding: 0px 50px;
+    font-size: 26px;
+    cursor: pointer;
 }
 
 header a {
     text-decoration: none;
     color: white;
-    transition: color 0.3s;
-}
-header a:hover {
-    color: #ddd;
 }
 
-/* Sections */
 section {
-    padding: 16px;
+    padding: 10px;
     border: solid 1px rgb(13, 105, 136);
-    margin: 12px;
-    background: #fff;
-    border-radius: 6px;
 }
 
-#section1 ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-#section1 ul li {
-    font-size: 1.2rem;
-}
-
-/* Images avec texte */
-.image-container {
-    position: relative;
-    display: block;
-    max-width: 500px;
-    margin: auto;
-}
-
-.image-container img {
-    width: 100%;
+/* Images */
+#section1 img,
+#section2 img {
+    width: 300px;
     height: auto;
-    border-radius: 8px;
+    display: block;
 }
 
-.texte-sur-image {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    color: #fff;
-    background: rgba(0, 0, 0, 0.6);
-    padding: 8px 0;
-    text-align: center;
-    font-weight: bold;
-    font-size: 1.1em;
-    border-radius: 0 0 8px 8px;
-}
-
-/* Liste de maisons */
-.maison-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 16px;
-}
-
-.maison {
-    background: white;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    padding: 12px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-/* Responsive */
+/* ------------------------------ */
+/*  Règles responsive              */
+/* ------------------------------ */
 @media (max-width: 768px) {
+    /* Menu vertical sur tablette/mobile */
     header {
         flex-direction: column;
         align-items: flex-start;
     }
+
     header ul {
+        display: flex;
         flex-direction: column;
         width: 100%;
     }
+
     header ul li {
+        padding: 10px 0;
+        font-size: 22px;
+    }
+
+    /* Images fluides */
+    #section1 img,
+    #section2 img {
         width: 100%;
-        text-align: left;
+        height: auto;
+        max-width: 100%;
+    }
+
+    /* Titre plus petit */
+    h1 {
+        font-size: 24px;
+        text-align: center;
     }
 }
