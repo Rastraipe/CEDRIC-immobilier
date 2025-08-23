@@ -101,7 +101,7 @@ section {
 }
 
 .maison {
-    flex: 1 1 200px;
+    flex: 1 1 50px;
     /* chaque bloc fait minimum 200px, mais s’adapte */
 }
 
